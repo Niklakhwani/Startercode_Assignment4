@@ -1,7 +1,49 @@
 [build-system]
-requires=["setuptools>=61"]
-build-backend="setuptools.build_meta"
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name="movie-booking-system"
-version="1.0.0"
-description="Assignment starter repository"
+name = "movie-booking-system"
+version = "1.0.0"
+description = "Movie Ticket Booking System (CSCN73010 Assignment 4)"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Nikhil Lakhwani", email = "nlakhwani80@gmail.com" }]
+keywords = ["movie", "booking", "tickets", "packaging", "acceptance-testing"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pytest-bdd>=6.1"]
+dev = ["build>=1.0", "pytest>=7", "pytest-bdd>=6.1"]
+
+[project.scripts]
+movie-booking = "movie_booking.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["movie_booking*"]
+
+[tool.pytest.ini_options]
+# "." makes the drivers/ package importable; the application itself is
+# imported from the installed package (pip install -e ".[test]" or the wheel).
+pythonpath = ["."]
+testpaths = ["tests"]
+bdd_features_base_dir = "tests/acceptance/features"
+addopts = "-ra"
+markers = [
+    "acceptance: business-facing Given/When/Then acceptance scenarios",
+    "success: scenario where the booking is expected to succeed",
+    "failure: scenario where the booking is expected to be rejected",
+    "rule1: customers must be at least 13 years old",
+    "rule2: ticket quantity must be greater than zero",
+    "rule3: cannot book more tickets than available seats",
+    "rule4: successful bookings reduce available seats",
+    "rule5: sold-out movies cannot accept bookings",
+]
